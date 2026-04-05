@@ -1,0 +1,32 @@
+body{font-family:Arial,Helvetica,sans-serif;margin:20px}
+.auth{max-width:320px;margin:40px auto}
+.auth input{display:block;margin:8px 0;padding:8px;width:100%}
+.auth textarea{display:block;margin:8px 0;padding:8px;width:100%}
+.auth button{padding:8px 16px;background:#007bff;color:white;border:none;cursor:pointer;width:100%}
+.auth button:hover{background:#0056b3}
+.auth .switch-link{margin-top:12px;text-align:center;font-size:12px}
+.auth .switch-link button{width:auto;background:none;color:#007bff;text-decoration:underline;padding:0}
+.dashboard header{display:flex;justify-content:space-between;align-items:center}
+.action-buttons{display:flex;gap:8px;margin-bottom:16px}
+.add-btn{padding:8px 16px;background:#28a745;color:white;border:none;cursor:pointer;margin-bottom:12px}
+.add-btn:hover{background:#218838}
+.chart-btn{padding:8px 16px;background:#007bff;color:white;border:none;cursor:pointer}
+.chart-btn:hover{background:#0056b3}
+.export-btn{padding:8px 16px;background:#ffc107;color:black;border:none;cursor:pointer}
+.export-btn:hover{background:#e0a800}
+.dashboard header button{padding:8px 16px;background:#dc3545;color:white;border:none;cursor:pointer}
+.dashboard header button:hover{background:#c82333}
+.chart-container{margin:16px 0;padding:16px;border:1px solid #ddd;background:#f9f9f9;border-radius:4px}
+.expense-form{margin:16px 0;padding:16px;border:1px solid #ddd;background:#f9f9f9}
+.expense-form h3{margin-top:0}
+.expense-form input,.expense-form select,.expense-form textarea{display:block;margin:8px 0;padding:8px;width:100%;box-sizing:border-box}
+.amount-row{display:flex;gap:8px}
+.amount-row input{flex:2}
+.amount-row select{flex:1}
+.expense-form button{padding:8px 16px;background:#007bff;color:white;border:none;cursor:pointer;width:100%}
+.expense-form button:hover{background:#0056b3}
+table{width:100%;border-collapse:collapse;margin-top:16px}
+th,td{padding:8px;border:1px solid #ddd;text-align:left}
+tr button{padding:4px 8px;background:#dc3545;color:white;border:none;cursor:pointer}
+tr button:hover{background:#c82333}
+.error{color:#dc3545;margin:8px 0;padding:8px;background:#f8d7da;border:1px solid #f5c6cb}

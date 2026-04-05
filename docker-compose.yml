@@ -1,0 +1,65 @@
+services:
+  oracle:
+    profiles: ["prod"]
+    image: gvenzl/oracle-xe:21
+    environment:
+      ORACLE_PASSWORD: oracle
+      APP_USER: appuser
+      APP_USER_PASSWORD: apppassword
+    ports:
+      - "1521:1521"
+    healthcheck:
+      test: ["CMD-SHELL","/bin/bash -lc", "echo exit | sqlplus -s sys/oracle@//localhost:1521/XEPDB1 as sysdba >/dev/null 2>&1 || exit 1"]
+    restart: unless-stopped
+
+  backend:
+    profiles: ["prod"]
+    build: ./backend
+    image: expensemanager/backend:latest
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@//oracle:1521/XEPDB1
+      SPRING_DATASOURCE_USERNAME: appuser
+      SPRING_DATASOURCE_PASSWORD: apppassword
+      APP_JWTSECRET: ReplaceThisWithASecureSecret
+    depends_on:
+      - oracle
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    profiles: ["dev"]
+    build: ./frontend
+    image: expensemanager/frontend:latest
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend-dev
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:80/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Development backend (H2 in-memory) - enable with `--profile dev`
+  backend-dev:
+    profiles: ["dev"]
+    build: ./backend
+    image: expensemanager/backend:dev
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:mem:expensedb;DB_CLOSE_DELAY=-1;MODE=Oracle
+      SPRING_DATASOURCE_DRIVER: org.h2.Driver
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.H2Dialect
+      APP_JWTSECRET: ReplaceThisWithASecureSecret
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

@@ -1,0 +1,14 @@
+/Users/pujagupta/Desktop/expense manager/backend/src/main/java/com/example/expensemanager/ExpenseManagerApplication.java
+/Users/pujagupta/Desktop/expense manager/backend/src/main/java/com/example/expensemanager/config/BeanConfig.java
+/Users/pujagupta/Desktop/expense manager/backend/src/main/java/com/example/expensemanager/controller/AuthController.java
+/Users/pujagupta/Desktop/expense manager/backend/src/main/java/com/example/expensemanager/controller/ExpenseController.java
+/Users/pujagupta/Desktop/expense manager/backend/src/main/java/com/example/expensemanager/controller/RootController.java
+/Users/pujagupta/Desktop/expense manager/backend/src/main/java/com/example/expensemanager/model/Expense.java
+/Users/pujagupta/Desktop/expense manager/backend/src/main/java/com/example/expensemanager/model/User.java
+/Users/pujagupta/Desktop/expense manager/backend/src/main/java/com/example/expensemanager/repository/ExpenseRepository.java
+/Users/pujagupta/Desktop/expense manager/backend/src/main/java/com/example/expensemanager/repository/UserRepository.java
+/Users/pujagupta/Desktop/expense manager/backend/src/main/java/com/example/expensemanager/security/JwtFilter.java
+/Users/pujagupta/Desktop/expense manager/backend/src/main/java/com/example/expensemanager/security/JwtUtil.java
+/Users/pujagupta/Desktop/expense manager/backend/src/main/java/com/example/expensemanager/security/SecurityConfig.java
+/Users/pujagupta/Desktop/expense manager/backend/src/main/java/com/example/expensemanager/service/ExpenseService.java
+/Users/pujagupta/Desktop/expense manager/backend/src/main/java/com/example/expensemanager/service/UserService.java
