@@ -50,7 +50,7 @@ Ensure you have the following installed on your machine:
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/pujagupta0722/Expense-Manager.git
    cd expense-manager
    ```
 
